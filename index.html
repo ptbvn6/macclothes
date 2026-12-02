@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mặc clothes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6EAF2;--sf:#F6F8FC;--ink:#1C2434;--mute:#566178;--a:#3B5A92;--b:#8A9BB8;--on:#fff;--line:#CBD3E2;--map:#D9DFEB;
+--fd:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;--fb:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-season=xuan]{--bg:#EEF4E4;--sf:#FBFDF6;--ink:#24331F;--mute:#5E6F58;--a:#C2476F;--b:#7FA660;--on:#fff;--line:#D3DFC3;--map:#E3EDD3}
+:root[data-season=ha]{--bg:#E3F3F3;--sf:#F6FCFC;--ink:#0F3238;--mute:#4A6B70;--a:#E8920C;--b:#1E9AAB;--on:#0F3238;--line:#BFDFE0;--map:#D3ECEA}
+:root[data-season=thu]{--bg:#EBDFCF;--sf:#F8F1E7;--ink:#3A2417;--mute:#7A604E;--a:#B4492A;--b:#7C7A2B;--on:#fff;--line:#DCC9B2;--map:#E0D2BC}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#131A28;--sf:#1B2436;--ink:#E4E9F5;--mute:#9AA7C0;--a:#7E9CDB;--b:#6F82A6;--on:#131A28;--line:#2D3850;--map:#192234}
+:root:not([data-theme=light])[data-season=xuan]{--bg:#172015;--sf:#1F2B1C;--ink:#E6F0DC;--mute:#A3B49A;--a:#EE8AAA;--b:#9CC57D;--on:#172015;--line:#33452E;--map:#1C2819}
+:root:not([data-theme=light])[data-season=ha]{--bg:#0E2327;--sf:#15313A;--ink:#DDF1F2;--mute:#8FB4B9;--a:#F5B544;--b:#4FC0D0;--on:#0E2327;--line:#245058;--map:#12292F}
+:root:not([data-theme=light])[data-season=thu]{--bg:#261A12;--sf:#32231A;--ink:#F3E6D6;--mute:#BBA48F;--a:#E07B52;--b:#B0AE52;--on:#261A12;--line:#4A362A;--map:#2D2018}}
+:root[data-theme=dark]{--bg:#131A28;--sf:#1B2436;--ink:#E4E9F5;--mute:#9AA7C0;--a:#7E9CDB;--b:#6F82A6;--on:#131A28;--line:#2D3850;--map:#192234}
+:root[data-theme=dark][data-season=xuan]{--bg:#172015;--sf:#1F2B1C;--ink:#E6F0DC;--mute:#A3B49A;--a:#EE8AAA;--b:#9CC57D;--on:#172015;--line:#33452E;--map:#1C2819}
+:root[data-theme=dark][data-season=ha]{--bg:#0E2327;--sf:#15313A;--ink:#DDF1F2;--mute:#8FB4B9;--a:#F5B544;--b:#4FC0D0;--on:#0E2327;--line:#245058;--map:#12292F}
+:root[data-theme=dark][data-season=thu]{--bg:#261A12;--sf:#32231A;--ink:#F3E6D6;--mute:#BBA48F;--a:#E07B52;--b:#B0AE52;--on:#261A12;--line:#4A362A;--map:#2D2018}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--fb);transition:background .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:84px;position:relative}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font:800 22px/1 var(--fd);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:50% 50% 50% 8px;background:var(--a);display:inline-block}
+.seasons{display:flex;gap:4px;background:var(--sf);padding:3px;border-radius:99px;border:1px solid var(--line)}
+.seasons button{width:32px;height:32px;border-radius:50%;font-size:16px}
+.seasons button[aria-pressed=true]{background:var(--a)}
+main{padding:4px 16px 16px}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;margin:0}
+h2{font-size:26px;line-height:1.1;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.hero{background:var(--a);color:var(--on);border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden;min-height:300px}
+.hero h1{font-size:38px;line-height:1.02;font-weight:800;max-width:11ch}
+.hero p{margin:10px 0 0;max-width:24ch;opacity:.92}
+.hero svg.art{position:absolute;right:-14px;bottom:-6px;width:190px;height:230px}
+.btn{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:600;margin-top:16px;display:inline-block}
+.btn.pri{background:var(--a);color:var(--on)}
+.quote{margin:14px 0;background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.quote q{font:700 20px/1.3 var(--fd);display:block;quotes:"“" "”"}
+.quote button{margin-top:10px;color:var(--a);font-weight:600;padding:4px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:92px}
+.tile b{font:700 16px var(--fd)}.tile span{color:var(--mute);font-size:13px;line-height:1.35}
+.tile:nth-child(1){background:var(--b);border-color:transparent}.tile:nth-child(1) span{color:inherit;opacity:.85}
+.about{margin-top:22px}.about p{margin:8px 0;color:var(--mute)}
+.facts{display:grid;gap:8px;margin-top:12px}
+.fact{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.fact b{font:800 24px/1 var(--fd);color:var(--a);min-width:42px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-inline:16px}
+.chip{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--sf);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;display:block;width:100%}
+.card .im{background:color-mix(in srgb,var(--b) 28%,var(--sf));aspect-ratio:1;display:grid;place-items:center}
+.card .im svg{width:72%;height:72%}
+.card .tx{padding:10px 12px 12px}.card b{font:700 14px/1.25 var(--fd);display:block}
+.card small{color:var(--mute);font-size:12.5px}
+.sheet{position:fixed;inset:0;background:rgba(10,14,20,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--sf);width:100%;max-width:440px;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.panel .im{height:170px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--b) 28%,var(--sf));margin-bottom:12px}
+.panel .im svg{height:80%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tag{background:var(--bg);border-radius:99px;padding:3px 11px;font-size:13px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input[type=color]{height:44px;padding:3px}
+.mapbox{background:var(--map);border-radius:24px;border:1px solid var(--line);overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.shop{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px;display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.shop[aria-current=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.shop b{display:block}.shop small{color:var(--mute)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:10px 2px}
+.legend span{display:flex;align-items:center;gap:6px}
+.combo{background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.combo .pieces{display:flex;gap:10px;margin:10px 0}
+.pc{flex:1;text-align:center;font-size:12.5px;color:var(--mute)}
+.pc div{aspect-ratio:1;border-radius:16px;background:color-mix(in srgb,var(--b) 25%,var(--sf));display:grid;place-items:center;margin-bottom:4px}
+.pc svg{width:70%;height:70%}
+.palette{display:flex;gap:6px}.palette i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.fab{background:var(--sf);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.fab>button{width:100%;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}
+.fab h3{font-size:18px}.fab .bd{padding:0 16px 14px;display:none}.fab.open .bd{display:block}
+.bar{height:8px;border-radius:9px;background:var(--bg);overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--a);border-radius:9px}
+.bd dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:14px}
+.bd dt{color:var(--mute)}.bd dd{margin:0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:416px;background:var(--ink);border-radius:26px;padding:6px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;border-radius:20px;color:var(--bg);opacity:.7;font-size:11.5px;font-weight:500}
+nav button span{font-size:18px;line-height:1.1}
+nav button[aria-current=page]{background:var(--a);color:var(--on);opacity:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-weight:500;max-width:90%}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><i></i>mặc clothes</div>
+  <div class="seasons" id="seasons" role="group" aria-label="Chọn mùa"></div>
+</header>
+<main id="view"></main>
+</div>
+<nav><div id="tabs"></div></nav>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SEASONS=[["xuan","🌸","Xuân"],["ha","☀️","Hạ"],["thu","🍂","Thu"],["dong","❄️","Đông"]];
+const TABS=[["home","🏠","Trang chủ"],["swap","🔁","Trao đổi"],["map","📍","Bản đồ"],["mix","✨","Phối đồ"],["fabric","🧵","Vải"]];
+const QUOTES=[
+"Món đồ bền vững nhất là món đồ bạn đã có trong tủ.",
+"Thời trang nhanh: làm vội, mặc ít, bỏ sớm.",
+"Một chiếc áo mặc thêm vài chục lần đã bớt đi một lần mua mới.",
+"Sửa một đường chỉ chỉ mất vài phút, nhưng giữ được cả chiếc áo.",
+"Đồ cũ của bạn có thể là món đồ mới của người khác.",
+"Chọn ít hơn, chọn kỹ hơn, mặc lâu hơn.",
+"Chất liệu tốt không ồn ào, nó chỉ ở lại lâu hơn.",
+"Trước khi mua, hãy hỏi: mình sẽ mặc nó ít nhất 30 lần chứ?"];
+const FACTS=[["30+","lần mặc là mốc nhiều người dùng để cân nhắc trước khi mua một món đồ."],["3 bước","Mặc lại, sửa lại, trao đổi, rồi mới mua mới."],["1 tủ đồ","đủ dùng khi biết phối và chăm sóc đúng cách."]];
+const ITEMS=[
+{id:1,n:"Áo thun cotton trắng",t:"ao",s:"M",c:"#F2EFE8",o:"Linh",d:"1,2 km",nt:"Mặc khoảng 10 lần, còn rất mới."},
+{id:2,n:"Quần jean ống suông",t:"quan",s:"29",c:"#5B7AA6",o:"Minh",d:"2,5 km",nt:"Có vết sờn nhẹ ở gấu, dễ sửa."},
+{id:3,n:"Váy midi hoa nhí",t:"vay",s:"S",c:"#D98BA3",o:"Thảo",d:"800 m",nt:"Vải viscose mềm, hợp đi chơi."},
+{id:4,n:"Áo khoác denim",t:"khoac",s:"L",c:"#3F5B84",o:"Huy",d:"3,1 km",nt:"Dáng oversize, mặc cả hai mùa."},
+{id:5,n:"Áo len cổ lọ",t:"ao",s:"M",c:"#B9834F",o:"An",d:"1,9 km",nt:"Len pha, hơi chật vai."},
+{id:6,n:"Chân váy xếp ly",t:"vay",s:"M",c:"#7C7A2B",o:"Vy",d:"4 km",nt:"Xếp ly còn nét, có lớp lót."},
+{id:7,n:"Sơ mi linen",t:"ao",s:"L",c:"#CFC3A5",o:"Nam",d:"2,2 km",nt:"Thoáng, hợp ngày nóng."},
+{id:8,n:"Áo khoác dạ",t:"khoac",s:"M",c:"#4A4F5C",o:"Bảo",d:"5 km",nt:"Dùng hai mùa đông, đã giặt khô."}];
+const TYPES={all:"Tất cả",ao:"Áo",quan:"Quần",vay:"Váy",khoac:"Áo khoác"};
+const SHOPS=[
+{id:1,n:"Tiệm vá Cây Kim",k:"sua",x:90,y:70,a:"Gần chợ, quận 1",h:"8:00 đến 18:00",v:"Sửa gấu, thay khóa kéo, vá jean"},
+{id:2,n:"Ký gửi Lá Xanh",k:"kg",x:200,y:60,a:"Đường ven sông",h:"10:00 đến 20:00",v:"Nhận ký gửi đồ nữ, thương hiệu tầm trung"},
+{id:3,n:"Thợ may Bà Sáu",k:"sua",x:250,y:140,a:"Hẻm nhỏ gần cầu",h:"7:30 đến 17:30",v:"Chỉnh form, may đo, sửa áo dài"},
+{id:4,n:"Tủ Đồ Vòng Tròn",k:"kg",x:130,y:170,a:"Khu chung cư",h:"9:00 đến 21:00",v:"Ký gửi đồ trẻ em và đồ công sở"},
+{id:5,n:"Sửa nhanh Mũi Chỉ",k:"sua",x:300,y:210,a:"Cạnh trạm xe buýt",h:"8:00 đến 19:00",v:"Sửa trong ngày, vá lỗ, đính khuy"}];
+const MIX={
+"Áo thun trắng":[{p:[["Áo thun trắng","#F2EFE8","ao"],["Quần jean xanh","#5B7AA6","quan"],["Áo khoác denim","#3F5B84","khoac"]],tip:"Cùng tông xanh trắng, gọn và dễ mặc hằng ngày."},{p:[["Áo thun trắng","#F2EFE8","ao"],["Chân váy xếp ly","#7C7A2B","vay"]],tip:"Một món màu đất kết hợp áo trắng cho cảm giác nhẹ nhàng."}],
+"Quần jean":[{p:[["Sơ mi linen","#CFC3A5","ao"],["Quần jean","#5B7AA6","quan"]],tip:"Linen và jean đều bền, càng mặc càng mềm."},{p:[["Áo len cổ lọ","#B9834F","ao"],["Quần jean","#5B7AA6","quan"],["Áo khoác dạ","#4A4F5C","khoac"]],tip:"Ba lớp cho ngày se lạnh, màu ấm đối lập màu xanh."}],
+"Váy midi":[{p:[["Váy midi","#D98BA3","vay"],["Áo khoác denim","#3F5B84","khoac"]],tip:"Váy nữ tính cân bằng bằng áo khoác denim cá tính."},{p:[["Váy midi","#D98BA3","vay"],["Áo len mỏng","#CFC3A5","ao"]],tip:"Thêm áo len mỏng bên trong khi trời mát."}],
+"Áo khoác":[{p:[["Áo thun trắng","#F2EFE8","ao"],["Quần tối màu","#2F3544","quan"],["Áo khoác","#4A4F5C","khoac"]],tip:"Tông trung tính, dễ phối với hầu hết món đồ trong tủ."},{p:[["Áo len","#B9834F","ao"],["Chân váy","#7C7A2B","vay"],["Áo khoác","#4A4F5C","khoac"]],tip:"Gam đất ấm hợp mùa thu và đông."}]};
+const SEASONTIP={xuan:"Xuân: chọn màu pastel, lớp mỏng, vải cotton hoặc linen.",ha:"Hạ: ưu tiên vải thoáng, màu sáng, hạn chế polyester ôm nóng.",thu:"Thu: màu đất, phối lớp áo len mỏng và khoác nhẹ.",dong:"Đông: phối nhiều lớp, len và dạ giữ ấm, chọn gam trầm."};
+const FABRICS=[
+{n:"Cotton",e:"🌱",life:"3 đến 5 năm",l:70,eco:4,c:"Giặt 30 đến 40°C, phơi nơi thoáng",f:"Xuân, Hạ",nt:"Thấm hút tốt, dễ tái chế. Nên chọn cotton hữu cơ nếu có thể."},
+{n:"Linen (lanh)",e:"🌾",life:"5 đến 10 năm",l:90,eco:5,c:"Giặt tay hoặc chế độ nhẹ, ủi khi còn ẩm",f:"Hạ",nt:"Rất bền, càng giặt càng mềm. Cây lanh cần ít nước và thuốc trừ sâu."},
+{n:"Len (wool)",e:"🐑",life:"5 đến 10 năm",l:88,eco:3,c:"Giặt tay lạnh, phơi ngang",f:"Thu, Đông",nt:"Giữ ấm, ít bám mùi. Kiểm tra nguồn gốc nếu muốn chọn len có trách nhiệm."},
+{n:"Denim",e:"👖",life:"5 đến 10 năm",l:85,eco:3,c:"Giặt ít, lộn trái, nước lạnh",f:"Cả năm",nt:"Rất bền nhưng tốn nước khi sản xuất, nên mặc lâu và sửa khi sờn."},
+{n:"Tơ tằm",e:"🪶",life:"5 đến 8 năm",l:75,eco:3,c:"Giặt tay nhẹ, không vắt xoắn",f:"Xuân, Hạ, Thu",nt:"Mềm và nhẹ nhưng mỏng manh, cần chăm sóc kỹ."},
+{n:"Tencel / lyocell",e:"🌲",life:"3 đến 5 năm",l:65,eco:4,c:"Giặt nhẹ 30°C",f:"Xuân, Hạ",nt:"Sợi từ gỗ, quy trình khép kín hơn viscose thông thường."},
+{n:"Polyester",e:"🧪",life:"2 đến 4 năm",l:50,eco:1,c:"Giặt nước mát, dùng túi lọc vi sợi",f:"Cả năm",nt:"Làm từ dầu mỏ, thải vi sợi nhựa khi giặt. Nếu đã có, hãy mặc thật lâu."}];
+
+let season=(()=>{try{const s=localStorage.getItem("mc-season");if(s)return s}catch(e){}const m=new Date().getMonth()+1;return m>=2&&m<=4?"xuan":m<=7&&m>=5?"ha":m<=10&&m>=8?"thu":"dong"})();
+let tab="home",qi=0,filter="all",mapFilter="all",shopSel=1,mixBase="Áo thun trắng",open=0;
+const $=s=>document.querySelector(s);
+
+function gar(t,c){const P={ao:"M30 20L42 14Q50 22 58 14L70 20L84 38L73 45L68 38V86H32V38L27 45L16 38Z",quan:"M32 10H68L73 90H55L50 42L45 90H27Z",vay:"M40 12H60L64 38L80 90H20L36 38Z",khoac:"M26 18L42 12L50 20L58 12L74 18L88 40L77 48L72 40V88H28V40L23 48L12 40Z"};
+return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${P[t]||P.ao}" fill="${c}" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5" stroke-linejoin="round"/>${t==="khoac"?'<path d="M50 20V88" stroke="currentColor" stroke-opacity=".3"/>':''}${t==="ao"?'<path d="M42 14Q50 24 58 14" fill="none" stroke="currentColor" stroke-opacity=".3"/>':''}</svg>`}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
+function setSeason(s){season=s;document.documentElement.dataset.season=s;try{localStorage.setItem("mc-season",s)}catch(e){}drawSeasons();render()}
+function drawSeasons(){$("#seasons").innerHTML=SEASONS.map(([k,e,n])=>`<button aria-pressed="${k===season}" aria-label="${n}" title="${n}" data-s="${k}">${e}</button>`).join("")}
+function drawTabs(){$("#tabs").innerHTML=TABS.map(([k,e,n])=>`<button ${k===tab?'aria-current="page"':''} data-t="${k}"><span>${e}</span>${n}</button>`).join("")}
+function go(t){tab=t;drawTabs();render();scrollTo(0,0)}
+
+const V={
+home(){return `
+<section class="hero"><h1>Mặc đẹp, mặc lâu, mặc có ý thức.</h1><p>Trao đổi đồ cũ, tìm tiệm sửa gần bạn, học cách chọn vải và phối đồ.</p><button class="btn" data-go="swap" style="background:var(--on);color:var(--a)">Xem đồ trao đổi</button>
+<svg class="art" viewBox="0 0 190 230" aria-hidden="true"><path d="M95 22a12 12 0 1 1 12 12c-8 0-12 4-12 10v6L26 92a10 10 0 0 0 6 18h126a10 10 0 0 0 6-18L95 50" fill="none" stroke="var(--on)" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M52 118L72 108Q95 128 118 108L138 118L166 152L146 166L136 152V222H54V152L44 166L24 152Z" fill="var(--on)" opacity=".28"/></svg></section>
+<div class="quote"><q id="q">${QUOTES[qi]}</q><button data-q>Câu khác</button></div>
+<div class="tiles">
+<button class="tile" data-go="swap"><b>Trao đổi</b><span>Đồ không còn hợp, người khác có thể cần.</span></button>
+<button class="tile" data-go="map"><b>Bản đồ</b><span>Tiệm sửa đồ và shop ký gửi quanh bạn.</span></button>
+<button class="tile" data-go="mix"><b>Phối đồ</b><span>Gợi ý theo món bạn đang có.</span></button>
+<button class="tile" data-go="fabric"><b>Kiến thức vải</b><span>Độ bền, cách giặt, hợp mùa nào.</span></button></div>
+<section class="about"><h2>Giới thiệu</h2><p>mặc clothes là ứng dụng giúp bạn dùng tủ đồ lâu hơn: không cần mua nhiều, chỉ cần biết cách mặc, sửa và trao đổi.</p>
+<div class="facts">${FACTS.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
+<p style="font-size:13px">${SEASONTIP[season]}</p></section>`},
+swap(){const L=ITEMS.filter(i=>filter==="all"||i.t===filter);return `
+<h2>Trao đổi quần áo</h2><p class="sub">Đồ không còn hợp với bạn có thể tìm chủ mới.</p>
+<div class="chips">${Object.entries(TYPES).map(([k,n])=>`<button class="chip" aria-pressed="${k===filter}" data-f="${k}">${n}</button>`).join("")}</div>
+<div class="grid">${L.map(i=>`<button class="card" data-i="${i.id}"><div class="im">${gar(i.t,i.c)}</div><div class="tx"><b>${i.n}</b><small>Size ${i.s}, ${i.d}</small></div></button>`).join("")}</div>
+<button class="btn pri" style="width:100%;margin-top:18px" data-add>Đăng đồ của tôi</button>`},
+map(){const L=SHOPS.filter(s=>mapFilter==="all"||s.k===mapFilter),S=SHOPS.find(s=>s.id===shopSel);return `
+<h2>Bản đồ</h2><p class="sub">Tiệm sửa đồ và shop ký gửi gần bạn. Dữ liệu mẫu.</p>
+<div class="chips">${[["all","Tất cả"],["sua","Sửa quần áo"],["kg","Ký gửi"]].map(([k,n])=>`<button class="chip" aria-pressed="${k===mapFilter}" data-m="${k}">${n}</button>`).join("")}</div>
+<div class="mapbox"><svg viewBox="0 0 360 260" role="img" aria-label="Bản đồ minh họa các tiệm">
+<path d="M-10 190C60 150 110 210 180 150S300 90 370 120V150C300 130 240 190 180 190S60 190-10 230Z" fill="var(--b)" opacity=".4"/>
+<g stroke="var(--line)" stroke-width="7" fill="none" stroke-linecap="round"><path d="M0 40H360M0 110H360M60 0V260M180 0V260M280 0V260"/></g>
+<g fill="var(--b)" opacity=".35"><rect x="70" y="120" width="40" height="22" rx="5"/><rect x="190" y="118" width="60" height="26" rx="5"/><rect x="290" y="50" width="50" height="40" rx="5"/><rect x="10" y="50" width="40" height="50" rx="5"/></g>
+${L.map(s=>`<g class="pin" data-p="${s.id}" tabindex="0" role="button" aria-label="${s.n}"><circle cx="${s.x}" cy="${s.y}" r="${s.id===shopSel?15:11}" fill="${s.k==="sua"?"var(--a)":"var(--ink)"}" stroke="var(--sf)" stroke-width="3"/><text x="${s.x}" y="${s.y+4}" text-anchor="middle" font-size="${s.id===shopSel?14:11}" fill="${s.k==="sua"?"var(--on)":"var(--bg)"}">${s.k==="sua"?"✂":"👚"}</text></g>`).join("")}
+</svg></div>
+<div class="legend"><span><i class="dot" style="background:var(--a)"></i>Sửa quần áo</span><span><i class="dot" style="background:var(--ink)"></i>Ký gửi</span></div>
+${S&&L.includes(S)?`<div class="combo"><h3>${S.n}</h3><p style="margin:4px 0;color:var(--mute)">${S.a}. Mở cửa ${S.h}.</p><p style="margin:6px 0 0">${S.v}</p></div>`:""}
+${L.map(s=>`<button class="shop" aria-current="${s.id===shopSel}" data-p="${s.id}"><i class="dot" style="background:${s.k==="sua"?"var(--a)":"var(--ink)"}"></i><span><b>${s.n}</b><small>${s.k==="sua"?"Sửa quần áo":"Ký gửi"}, ${s.a}</small></span></button>`).join("")}`},
+mix(){const K=Object.keys(MIX),L=MIX[mixBase];return `
+<h2>Gợi ý phối đồ</h2><p class="sub">Chọn món bạn đang có, mình gợi ý cách phối.</p>
+<div class="chips">${K.map(k=>`<button class="chip" aria-pressed="${k===mixBase}" data-x="${k}">${k}</button>`).join("")}</div>
+${L.map(c=>`<div class="combo"><div class="pieces">${c.p.map(p=>`<div class="pc"><div>${gar(p[2],p[1])}</div>${p[0]}</div>`).join("")}</div>
+<div class="palette">${c.p.map(p=>`<i style="background:${p[1]}"></i>`).join("")}</div><p style="margin:10px 0 0">${c.tip}</p></div>`).join("")}
+<div class="combo" style="background:var(--b);border-color:transparent"><b>Theo mùa</b><p style="margin:4px 0 0">${SEASONTIP[season]}</p></div>`},
+fabric(){return `
+<h2>Kiến thức về vải</h2><p class="sub">Biết vải để chọn đúng, giặt đúng và dùng lâu hơn.</p>
+${FABRICS.map((f,i)=>`<div class="fab ${open===i?"open":""}"><button data-fb="${i}" aria-expanded="${open===i}"><span><h3>${f.e} ${f.n}</h3><small style="color:var(--mute)">Dùng được ${f.life}</small></span><span aria-hidden="true">${open===i?"−":"+"}</span></button>
+<div class="bd"><div class="bar" role="img" aria-label="Độ bền ${f.l} trên 100"><i style="width:${f.l}%"></i></div>
+<dl><dt>Thân thiện</dt><dd>${"●".repeat(f.eco)}${"○".repeat(5-f.eco)}</dd><dt>Hợp mùa</dt><dd>${f.f}</dd><dt>Chăm sóc</dt><dd>${f.c}</dd><dt>Ghi chú</dt><dd>${f.nt}</dd></dl></div></div>`).join("")}
+<p style="font-size:13px;color:var(--mute)">Tuổi thọ chỉ mang tính tham khảo, phụ thuộc chất lượng dệt và cách chăm sóc.</p>`}};
+
+function render(){$("#view").innerHTML=V[tab]()}
+function sheet(h){$("#panel").innerHTML=h;$("#sheet").hidden=false}
+function closeSheet(){$("#sheet").hidden=true}
+function showItem(id){const i=ITEMS.find(x=>x.id==id);sheet(`<div class="im">${gar(i.t,i.c)}</div><h3 style="font-size:22px">${i.n}</h3>
+<div class="row"><span class="tag">Size ${i.s}</span><span class="tag">${i.d}</span><span class="tag">${i.o}</span></div><p>${i.nt}</p>
+<button class="btn pri" style="width:100%" data-offer="${i.n}">Đề nghị trao đổi</button><button class="btn" style="width:100%" data-close>Đóng</button>`)}
+function addForm(){sheet(`<h3 style="font-size:22px">Đăng đồ của tôi</h3>
+<label for="f1">Tên món đồ</label><input id="f1" placeholder="Ví dụ: Áo sơ mi kẻ sọc">
+<label for="f2">Loại</label><select id="f2"><option value="ao">Áo</option><option value="quan">Quần</option><option value="vay">Váy</option><option value="khoac">Áo khoác</option></select>
+<label for="f3">Size</label><input id="f3" placeholder="M">
+<label for="f4">Màu chủ đạo</label><input id="f4" type="color" value="#7FA660">
+<button class="btn pri" style="width:100%" data-save>Đăng lên</button><button class="btn" style="width:100%" data-close>Hủy</button>`)}
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-s],[data-t],[data-go],[data-q],[data-f],[data-i],[data-add],[data-m],[data-p],[data-x],[data-fb],[data-offer],[data-save],[data-close]");
+if(e.target.id==="sheet")return closeSheet();if(!t)return;const d=t.dataset;
+if(d.s)setSeason(d.s);else if(d.t)go(d.t);else if(d.go)go(d.go);
+else if(d.q!==undefined){qi=(qi+1)%QUOTES.length;$("#q").textContent=QUOTES[qi]}
+else if(d.f){filter=d.f;render()}else if(d.i)showItem(d.i);else if(d.add!==undefined)addForm();
+else if(d.m){mapFilter=d.m;render()}else if(d.p){shopSel=+d.p;render()}
+else if(d.x){mixBase=d.x;render()}else if(d.fb){open=open==+d.fb?-1:+d.fb;render()}
+else if(d.offer){closeSheet();toast("Đã gửi đề nghị trao đổi")}
+else if(d.save!==undefined){const n=$("#f1").value.trim();if(!n){toast("Nhập tên món đồ trước nhé");return}
+ITEMS.unshift({id:Date.now(),n,t:$("#f2").value,s:$("#f3").value||"Free",c:$("#f4").value,o:"Bạn",d:"Tại chỗ",nt:"Món đồ bạn vừa đăng."});filter="all";closeSheet();render();toast("Đã đăng món đồ")}
+else if(d.close!==undefined)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.p)e.target.dispatchEvent(new Event("click",{bubbles:true}))});
+document.documentElement.dataset.season=season;drawSeasons();drawTabs();render();
+</script>
+</body>
+</html>
